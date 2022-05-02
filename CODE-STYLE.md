@@ -103,6 +103,11 @@
 
 # <a id = "Правила-форматирования"> Правила форматирования </a>
 * Избегать `this`, где это не необходимо.
+* Добавлять `?`, если элемент может быть `null` или если метод может возвращать `null`.
+  ```cs
+  public Node? plusWay {get; set; }
+  public IFunction? Derivative() { } 
+  ```
 * Использование `_`, когда метод возвращает значение но оно нам не нужно.
   ```cs
   _ = int.TryParse(str, out int value)
@@ -155,10 +160,7 @@
   ```
 * Использовать `nameof`, если это возможно.
   ```cs
-  public Node(IFunction data)
-  {
-      Data = data ?? throw new ArgumentNullException(nameof(data));
-  }
+  public Node(IFunction data) => Data = data ?? throw new ArgumentNullException(nameof(data));
   ```
 * Порядок элементов в классе (структуре, записи) по модификатором доступа.
   * `private`
@@ -230,8 +232,20 @@
 
 
 # <a id = "Исключения"> Исключения </a>
-* TODO
-
+* Проверять все входные данные в публичных методах на валидность.
+  ```cs
+  public Matrix GetRow(long indexRow)
+  {
+      if (indexRow < 0 || indexRow >= RowsCount)
+          throw new IndexOutOfRangeException($"Индекс {nameof(indexRow)} находится вне границ.");
+      //
+  }
+  public Node(IFunction data) => Data = data ?? throw new ArgumentNullException(nameof(data));
+  ```
+* Всегда проверять объект на null с помощью ?, если объект может иметь состояние null.
+  ```cs
+  tree?.Node?.ToString();
+  ```
 ***
 
 
