@@ -108,7 +108,7 @@
   _ = int.TryParse(str, out int value)
   _ = Task.Run(() => action())
   ```
-* В имена шаблонных классов добавлять {T} соотвествущуб их шаблону.
+* В имена шаблонных классов добавлять {T} соответственно их шаблону.
   ```cs
   // Название файла для этого класса: MyTemplateClass{T1,T2}.cs
   public class MyTemplateClass<T1,T2> { }
