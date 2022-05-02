@@ -290,9 +290,25 @@
 * Каждый тестовый проект должен иметь приставку `Tests`.<br/>
   Например для `QuickMaths.MatrixBLL` -> `QuickMaths.MatrixBLL.Tests`.
 * Каждый тестируемый класс должен иметь приставку `Tests`.<br/>
-  Например для `Matrix` -> `Matrix.Tests`.
+  Например для `Matrix.cs` -> `Matrix.Tests.cs`.
 * На тесты распространяются [правила именования](#Правила-именования).
 * Тесты пишем по принцу `ААА` (Arrange-Act-Assert) и явно указываем это комментариями.
+  ```cs
+   public void CanBeCreated()
+   {
+       //arrange
+       var size = 3;
+       var table = new decimal[3, 3];
+
+       //act
+       var exeption1 = Record.Exception(() => new Matrix(size, size));
+       var exeption2 = Record.Exception(() => new Matrix(table));
+
+       //assert
+       exeption1.Should().BeNull();
+       exeption2.Should().BeNull();
+    }
+  ```
 * `//Arrange` Можно упускать в тестах, когда это не нужно, например в тестировании конструкторов.
 * Тесты элементов класса объединяются в регионы (`region`) по типу.
   ```cs
