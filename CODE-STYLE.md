@@ -326,7 +326,7 @@
 
   #region Свойства
 
-  [Fact(DisplayName = "Can get row count.")]
+  [Fact(DisplayName = "Can get rows count.")]
   [Trait("Category", "Unit")]
   public void CanGetRowsCount()
   {
@@ -342,7 +342,7 @@
   ```cs
   #region Свойства
 
-  [Fact(DisplayName = "Can get row count.")]
+  [Fact(DisplayName = "Can get rows count.")]
   [Trait("Category", "Unit")]
   public void CanGetRowsCount()
   {
