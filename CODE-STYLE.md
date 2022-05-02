@@ -1,17 +1,18 @@
 # Содержание
 * [Пространства имён](#Пространства-имён)
 * [Создание проектов](#Создание-проектов)
+* [Документация](#Документация)
 * [Фигурные скобки](#Фигурные-скобки)
 * [Правила именования](#Правила-именования)
 * [Правила форматирования](#Правила-форматирования)
 * [Pattern-matching](#Pattern-matching)
 * [Лямбда-выражения](#Лямбда-выражения)
 * [Исключения](#Исключения)
-* [Правила написания тестов](#Правила-написания-тестов)
+* [Тесты](#Тесты)
 
 
 # <a id = "Пространства-имён"> Пространства имён </a>
-* Мы используем новый стиль пространства имён без скобок
+* Мы используем новый стиль пространства имён без скобок.
   ```cs
   namespace MatrixBLL;
 
@@ -38,6 +39,24 @@
 ***
 
 
+# <a id = "Документация"> Документация </a>
+* Мы пишем `xml-комментарии` _**ко всем публичным членам**_.
+* Если метод уже был покрыт xml комметариями мы указываем тег `<inheritdoc />`.
+  ```cs
+  /// <inheritdoc />
+  public override string ToString() { }
+  ```
+* Мы пишем документацию на _**русском**_ указывая атрибут `xml:lang = "ru"`.
+  ```cs
+  /// <summary xml:lang = "ru">
+  /// Возвращает результат математической функции. 
+  /// </summary>
+  /// <returns xml:lang = "ru"> Результат типа <see cref="double"/>. </returns>
+  public double Calculate();
+  ```
+***
+
+
 # <a id = "Фигурные-скобки"> Фигурные скобки </a>
 * Использовать стиль Олмана для фигурных скобок.
   ```cs
@@ -52,9 +71,9 @@
   //но
   var car = new Car()
   {
-      Engine = new Engine() { //... },
-      Transmission = new Transmission() { //... }
-      Wheels = new List<Wheel>() { //... }
+      Engine = new Engine() {  },
+      Transmission = new Transmission() {  },
+      Wheels = new List<Wheel>() {  }
   }
   ```
 ***
@@ -72,7 +91,7 @@
   public enum SomeEnum { }
   public event SomeHandler SomeEvent { }
   public void SomeMethod() { }
-  public int SomeProp { }
+  public int SomeProp { get; set; }
   ```
 * Использовать camelCase в именовании переменных.
   ```cs
@@ -90,7 +109,7 @@
   ```cs
   public interface IFunction { }
   ```
-* Использовать приставку `is` при именовании `bool` переменных/полей, когда это возможно
+* Использовать приставку `is` при именовании `bool` переменных/полей, когда это возможно.
   ```cs
   bool isCalculated;
   ```
@@ -108,7 +127,7 @@
   public Node? plusWay {get; set; }
   public IFunction? Derivative() { } 
   ```
-* Использование `_`, когда метод возвращает значение но оно нам не нужно.
+* Использование `_`, когда метод возвращает значение, но оно нам не нужно.
   ```cs
   _ = int.TryParse(str, out int value)
   _ = Task.Run(() => action())
@@ -162,7 +181,7 @@
   ```cs
   public Node(IFunction data) => Data = data ?? throw new ArgumentNullException(nameof(data));
   ```
-* Порядок элементов в классе (структуре, записи) по модификатором доступа.
+* Порядок элементов в классе (структуре, записи) по модификаторам доступа.
   * `private`
   * `protected`
   * `internal`
@@ -209,7 +228,22 @@
 * Использовать `&&` и `||` вместо `&` и `|`.
 * Использовать `??`, если это возможно.
 * Использовать [Pattern matching](https://metanit.com/sharp/tutorial/3.34.php), где это возможно.
-
+* Проверки на `null` в условиях выполнять с помощью опраторов `is` и `is not`.
+  ```cs
+  if (text is not null) return;
+  ```
+* Переходить на новую строку в сложных условиях.
+  ```cs
+  if (isCondition1 && isCondition2 ||
+      isCondition3 && isCondition2 ) return;
+  ```
+* Грамотно расставлять порядок проверок для лучшей читабельности.
+  ```cs
+  //Например
+  if (0 <= count && count <= 100) return;
+  //А не
+  if (count >= 0 && count <= 100)
+  ```
 ***
 
 # <a id = "Лямбда-выражения"> Лямбда-выражения </a>
@@ -242,14 +276,72 @@
   }
   public Node(IFunction data) => Data = data ?? throw new ArgumentNullException(nameof(data));
   ```
-* Всегда проверять объект на null с помощью ?, если объект может иметь состояние null.
+* Всегда проверять объект на `null` с помощью `?`, если объект может иметь состояние `null`.
   ```cs
   tree?.Node?.ToString();
   ```
 ***
 
 
-# <a id = "Правила-написания-тестов"> Правила написания тестов </a>
-* TODO
+# <a id = "Тесты"> Тесты </a>
+* Мы используем `xUnit` тесты.
+* Каждый публичный член класса должен быть покрыт Unit тестами.
+* Каждый тестовый проект должен иметь приставку `Tests`.<br/>
+  Например для `QuickMaths.MatrixBLL` -> `QuickMaths.MatrixBLL.Tests`.
+* Каждый тестируемый класс должен иметь приставку `Tests`.<br/>
+  Например для `Matrix` -> `Matrix.Tests`.
+* На тесты распространяются [правила именования](#Правила-именования).
+* Тесты пишем по принцу `ААА` (Arrange-Act-Assert) и явно указываем это комментариями.
+* `//Arrange` Можно упускать в тестах, когда это не нужно, например в тестировании конструкторов.
+* Тесты элементов класса объединяются в регионы (`region`) по типу.
+  ```cs
+  #region Конструкторы
+
+  [Fact(DisplayName = "Cannot be created when table is missing.")]
+  [Trait("Category", "Unit")]
+  public void CanNotBeCreatedWhenTableIsMissing()
+  {
+      //act
+      
+      //assert
+  }
+  #endregion
+
+  #region Свойства
+
+  [Fact(DisplayName = "Can get row count.")]
+  [Trait("Category", "Unit")]
+  public void CanGetRowsCount()
+  {
+      //arrange 
+
+      //act
+
+      //assert
+  }
+  #endregion
+  ```
+* Открывающий регион должен быть отделен от тест-метода пустой строкой, закрывающий пишется без отступов.
+  ```cs
+  #region Свойства
+
+  [Fact(DisplayName = "Can get row count.")]
+  [Trait("Category", "Unit")]
+  public void CanGetRowsCount()
+  {
+      //arrange 
+
+      //act
+
+      //assert
+  }
+  #endregion
+  ```
+* Теории с большим объемом данных создаем с помощью `TheoryData<>` и могут выноситься в специальные классы, например `Matrix.Tests.Generator.cs`.
+* Методы или свойства генераторов данных для тестов должны оканчиваться на `Data`.
+***
+
+
+# [Наверх](#Пространства-имён)
 
 ***
