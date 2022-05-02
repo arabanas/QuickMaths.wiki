@@ -198,10 +198,38 @@
   public static void M1() { }
   public void M1() { }
   ```
+* В рамках модификаторов доступа также рекомендуется группировать члены по типу значений
+  или по типу возвращаемого значения.<br/>
+  Кроме случаев когда два элемента тесно связаны друг с другом по смыслу.
+  ```cs
+  private string _name;
+  private string _lastName;
+  private int _age;
+  private int _height;
+
+
+  private void M1() { }
+  private void M2() { }
+  private int M3() { }
+  private int M4() { }
+  ```
 * Переопределенные базовые методы пишутся после всех остальных методов и находятся в следующем порядке.
   * `Equals` (cначала стандартный, потом кастомный).
   * `GetHashCode`.
   * `ToString`.
+* Каждый блок элементов сгруппированный по типу разделять двумя пустыми строками от другого типа.
+  ```cs
+  private string _name;
+  private int _age;
+
+
+  public Person() { }
+  public Person(strin name) { }
+
+
+  public int MyProp { get; set; }
+  public int MyProp { get; set; }
+  ```
 * Использование свойств вместо публичных полей, использование автоматических свойств, где это возможно.
   ```cs
   public int MyProp { get; set; }
