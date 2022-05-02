@@ -357,7 +357,7 @@
 * Теории с большим объемом данных создаем с помощью `TheoryData<>` и могут выноситься в 
   специальные классы, например `Matrix.Tests.Generator.cs`.<br/>
   Подробнее [здесь](https://andrewlock.net/creating-parameterised-tests-in-xunit-with-inlinedata-classdata-and-memberdata/) 
-  и [здесь](https://andrewlock.net/creating-strongly-typed-xunit-theory-test-data-with-theorydata/)
+  и [здесь](https://andrewlock.net/creating-strongly-typed-xunit-theory-test-data-with-theorydata/).
   ```cs
   //Тест
   [Theory(DisplayName = "Can get row as matrix if index is valid.")]
