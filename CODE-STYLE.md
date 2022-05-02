@@ -68,7 +68,7 @@
   public struct SomeStruct() { }
   public record SomeRecord() { }
   public class SomeClass() { }
-  public interface ISomeClass { }
+  public interface ISomeInterface { }
   public enum SomeEnum { }
   public event SomeHandler SomeEvent { }
   public void SomeMethod() { }
