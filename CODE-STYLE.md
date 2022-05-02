@@ -354,7 +354,44 @@
   }
   #endregion
   ```
-* Теории с большим объемом данных создаем с помощью `TheoryData<>` и могут выноситься в специальные классы, например `Matrix.Tests.Generator.cs`.
+* Теории с большим объемом данных создаем с помощью `TheoryData<>` и могут выноситься в 
+  специальные классы, например `Matrix.Tests.Generator.cs`.<br/>
+  Подробнее [здесь](https://andrewlock.net/creating-parameterised-tests-in-xunit-with-inlinedata-classdata-and-memberdata/) 
+  и [здесь](https://andrewlock.net/creating-strongly-typed-xunit-theory-test-data-with-theorydata/)
+  ```cs
+  //Тест
+  [Theory(DisplayName = "Can get row as matrix if index is valid.")]
+  [Trait("Category", "Unit")]
+  [MemberData(nameof(MatrixTestData.GetRowFromMatrixData), MemberType = typeof(MatrixTestData))]
+  public void CanGetRowAsMatrix(Matrix matrix, long index, Matrix expectedMatrix)
+  {
+      //arrange
+
+      //act
+
+      //assert
+  }
+  #endregion
+
+  //Тестовые данные в `MatrixTestData`
+  public static TheoryData<Matrix, long, Matrix> GetRowFromMatrixData
+  {
+      get
+      {
+          var data = new TheoryData<Matrix, long, Matrix>();
+
+          data.Add(_matrix4, 0, new Matrix(new decimal[,] { { -5,  5,  5 } }));
+          data.Add(_matrix4, 1, new Matrix(new decimal[,] { {  5, -5,  5 } }));
+          data.Add(_matrix4, 2, new Matrix(new decimal[,] { {  5,  5, -5 } }));
+
+          //Throws error data
+          data.Add(_matrix4, -1, new Matrix(0,0));
+          data.Add(_matrix4,  3, new Matrix(0,0));
+
+          return data;
+      }
+  }
+  ```
 * Методы или свойства генераторов данных для тестов должны оканчиваться на `Data`.
 ***
 
