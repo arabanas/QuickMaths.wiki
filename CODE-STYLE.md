@@ -86,7 +86,7 @@
   | protected      | `protected string name;`           |
   | private static | `private string s_name;`           |
   | const          | `private const string SOME_CONST;` |
-* Интерфейсы начинаются и `I`.
+* Интерфейсы начинаются с `I`.
   ```cs
   public interface IFunction { }
   ```
