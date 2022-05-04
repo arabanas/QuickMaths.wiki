@@ -318,15 +318,15 @@
   ```cs
    public void CanBeCreated()
    {
-       //arrange
+       // Arrange
        var size = 3;
        var table = new decimal[3, 3];
 
-       //act
+       // Act
        var exeption1 = Record.Exception(() => new Matrix(size, size));
        var exeption2 = Record.Exception(() => new Matrix(table));
 
-       //assert
+       // Assert
        exeption1.Should().BeNull();
        exeption2.Should().BeNull();
     }
@@ -340,9 +340,9 @@
   [Trait("Category", "Unit")]
   public void CanNotBeCreatedWhenTableIsMissing()
   {
-      //act
+      // Act
       
-      //assert
+      // Assert
   }
   #endregion
 
@@ -352,11 +352,11 @@
   [Trait("Category", "Unit")]
   public void CanGetRowsCount()
   {
-      //arrange 
+      // Arrange 
 
-      //act
+      // Act
 
-      //assert
+      // Assert
   }
   #endregion
   ```
@@ -368,11 +368,11 @@
   [Trait("Category", "Unit")]
   public void CanGetRowsCount()
   {
-      //arrange 
+      // Arrange 
 
-      //act
+      // Act
 
-      //assert
+      // Assert
   }
   #endregion
   ```
@@ -387,11 +387,11 @@
   [MemberData(nameof(MatrixTestData.GetRowFromMatrixData), MemberType = typeof(MatrixTestData))]
   public void CanGetRowAsMatrix(Matrix matrix, long index, Matrix expectedMatrix)
   {
-      //arrange
+      // Arrange
 
-      //act
+      // Act
 
-      //assert
+      // Assert
   }
   #endregion
 
