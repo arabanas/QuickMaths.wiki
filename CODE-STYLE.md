@@ -40,7 +40,7 @@
 
 
 # <a id = "Документация"> Документация </a>
-* Мы пишем `xml-комментарии` _**ко всем публичным членам**_.
+* Мы пишем `xml-комментарии` _**ко всем публичным членам**_. О комментариях [тут](https://docs.microsoft.com/ru-ru/dotnet/csharp/language-reference/xmldoc/recommended-tags).
 * Если метод уже был покрыт xml комметариями мы указываем тег `<inheritdoc />`.
   ```cs
   /// <inheritdoc />
@@ -332,12 +332,14 @@
     }
   ```
 * `//Arrange` Можно упускать в тестах, когда это не нужно, например в тестировании конструкторов.
+* В категориях желательно указывать тип тестируемого члена.
+  Например: `[Trait("Category", "Constructors")]`, `[Trait("Category", "Properties")]` и т.п.
 * Тесты элементов класса объединяются в регионы (`region`) по типу.
   ```cs
   #region Конструкторы
 
   [Fact(DisplayName = "Cannot be created when table is missing.")]
-  [Trait("Category", "Unit")]
+  [Trait("Category", "Constructors")]
   public void CanNotBeCreatedWhenTableIsMissing()
   {
       // Act
@@ -349,7 +351,7 @@
   #region Свойства
 
   [Fact(DisplayName = "Can get rows count.")]
-  [Trait("Category", "Unit")]
+  [Trait("Category", "Properties")]
   public void CanGetRowsCount()
   {
       // Arrange 
@@ -365,7 +367,7 @@
   #region Свойства
 
   [Fact(DisplayName = "Can get rows count.")]
-  [Trait("Category", "Unit")]
+  [Trait("Category", "Properties")]
   public void CanGetRowsCount()
   {
       // Arrange 
@@ -383,7 +385,7 @@
   ```cs
   //Тест
   [Theory(DisplayName = "Can get row as matrix if index is valid.")]
-  [Trait("Category", "Unit")]
+  [Trait("Category", "Methods")]
   [MemberData(nameof(MatrixTestData.GetRowFromMatrixData), MemberType = typeof(MatrixTestData))]
   public void CanGetRowAsMatrix(Matrix matrix, long index, Matrix expectedMatrix)
   {
