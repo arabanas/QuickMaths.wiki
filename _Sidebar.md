@@ -1,6 +1,7 @@
 # Wiki
 
 ## About QuickMaths
+
 * [Домашняя страница]()
 
 ## QuickStart
@@ -10,6 +11,10 @@
 
 
 ## Documentation
+
+###  Архитектура QuickMaths
+* [Устройство приложения]()
+
 ###  Сервисы QuickMaths
 * Сервис [QuickMaths.CMD]()
 * Сервис [QuickMaths.FunctionBLL]()
