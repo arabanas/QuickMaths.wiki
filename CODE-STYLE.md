@@ -308,6 +308,7 @@
 # <a id = "Тесты"> Тесты </a>
 * Мы используем `xUnit` тесты.
 * Мы используем `FluentAssertions`.
+* Мы используем [Moq](https://github.com/Moq/moq4/wiki/Quickstart).
 * Каждый публичный член класса должен быть покрыт Unit тестами.
 * Каждый тестовый проект должен иметь приставку `Tests`.<br/>
   Например для `QuickMaths.MatrixBLL` -> `QuickMaths.MatrixBLL.Tests`.
