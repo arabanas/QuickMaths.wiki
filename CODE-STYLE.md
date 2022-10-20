@@ -65,15 +65,14 @@
      //Some works
   }
   ```
-* Инициализировать объект на одной строке, если он простой.
+* Инициализировать объект построчно.
   ```cs
   var person = new Person() { Age = 3, Name = "name" } 
   //но
   var car = new Car()
   {
-      Engine = new Engine() {  },
-      Transmission = new Transmission() {  },
-      Wheels = new List<Wheel>() {  }
+      Age = 3,
+      Name = "name"
   }
   ```
 ***
@@ -145,21 +144,21 @@
 * Каждое выражение в LINQ запросе с новой строки.
   ```cs
   var data = list.Where()
-                 .Select()
-                 .OrderBy();
+     .Select()
+     .OrderBy();
   ```
 * Входные параметры в методах/конструкторах с новой строки, если они сложные или длинные.
   ```cs
   public Car(Engine engine
-             Transmission transmission
-             List<Wheel> wheels)
+     Transmission transmission
+     List<Wheel> wheels)
   {
       //...
   }
   //------
   var car = new Car(new Engine(),
-                    new Transmission()
-                    new List<Wheel>());
+      new Transmission()
+      new List<Wheel>());
   
   ```
 * Явное указание модификаторов доступа у всех членов.
@@ -269,9 +268,12 @@
 ***
 
 # <a id = "Лямбда-выражения"> Лямбда-выражения </a>
-* Использование лямбда выражений вместо фигурных скобок, если тело метода/свойства занимает одну строку.
+* Использование лямбда выражений вместо фигурных скобок, если тело метода/свойства занимает одну строку, **кроме конструкторов**.
   ```cs
-  public Person(string name) => Name = name ?? throw new ArgumentNullException(nameof(name));
+  public Person(string name)
+  {
+       Name = name ?? throw new ArgumentNullException(nameof(name));
+  }
   public int NameLenght => _name.Length;
   public override string ToString() => _name;
   ```
