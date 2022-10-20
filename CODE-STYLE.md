@@ -20,15 +20,14 @@
   ```
 * Порядок подключения using'ов и их группировка (группы разделяются пустой строкой).
   * Стандартные
-  * Внешние
-  * Внутренние
+  * В алфавитном порядке
   ```cs
   using System;
   using System.Collections;
 
-  using XUnit;
-    
   using MatrixBLL;
+
+  using XUnit;
   ```
 ***
 
