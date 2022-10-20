@@ -66,9 +66,7 @@
   ```
 * Инициализировать объект построчно.
   ```cs
-  var person = new Person() { Age = 3, Name = "name" } 
-  //но
-  var car = new Car()
+  var person = new Person()
   {
       Age = 3,
       Name = "name"
